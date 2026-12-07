@@ -2,6 +2,8 @@ name: Q2 Gate
 on:
   push:
     branches: [q2-sample]
+permissions:
+  contents: write
 jobs:
   q2-gate:
     runs-on: ubuntu-latest
