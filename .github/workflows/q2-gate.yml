@@ -1,0 +1,31 @@
+name: Q2 Gate
+on:
+  push:
+    branches: [q2-sample]
+jobs:
+  q2-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Show Python version
+        run: python3 --version
+      - name: Run Q2 gate
+        run: |
+          set -o pipefail
+          python3 gate-check.py --claims claims.json | tee gate-log.txt
+      - name: Record gate result
+        if: always()
+        run: |
+          echo "run_id=${{ github.run_id }}" > gate-result.txt
+          echo "run_number=${{ github.run_number }}" >> gate-result.txt
+          echo "sha=${{ github.sha }}" >> gate-result.txt
+          echo "conclusion=${{ job.status }}" >> gate-result.txt
+      - name: Push result back
+        if: always()
+        run: |
+          git config user.name "q2-gate-sample"
+          git config user.email "q2-gate-sample@users.noreply.github.com"
+          git add gate-log.txt gate-result.txt
+          git diff --cached --quiet || git commit -m "gate result ${{ job.status }} [skip ci]"
+          git push
