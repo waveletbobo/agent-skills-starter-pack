@@ -1,1 +1,1 @@
-{"delivery_files":[{"claimed_data_rows":3,"claimed_sha256":"e554093902086e0dfc6c5489b28fd3658b992501430963464f7907ef3f7b7134","claimed_size_bytes":37,"kind":"csv","name":"sample-data"}],"search_roots":["."],"truncation_scan_files":["sample-good.md"]}
+{"truncation_scan_files": ["sample-bad.md"], "search_roots": ["."], "delivery_files": [{"name": "sample-data", "kind": "csv", "claimed_size_bytes": 37, "claimed_sha256": "e554093902086e0dfc6c5489b28fd3658b992501430963464f7907ef3f7b7134", "claimed_data_rows": 3}]}
