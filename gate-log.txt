@@ -1,0 +1,4 @@
+[FAIL] F1 截断扫描｜sample-bad.md｜截断标记 {"'[截断]'": 1}，63 B
+[PASS] 交付文件核验｜sample-data｜找到 ./sample-data.csv，SHA 一致，数据行 3
+—— 合计：2 项，PASS 1，FAIL 1，SKIP 0
+结论：HOLD 扣留（exit 1）——不进人工验收
